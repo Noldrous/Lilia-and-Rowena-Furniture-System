@@ -279,12 +279,7 @@ function bindStorefrontProductButtons(root = document) {
   });
 }
 
-const API_ENDPOINT =
-  typeof window !== 'undefined' && window.location.pathname.includes('/src/')
-    ? window.location.pathname.includes('/views/')
-      ? '../api.php'
-      : 'api.php'
-    : 'src/api.php';
+const API_ENDPOINT = 'api.php';
 
 function syncDatabaseStore(action = 'sync_store', extraPayload = {}) {
   try {

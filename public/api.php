@@ -44,7 +44,7 @@ try {
         }
         $store['_dbMeta'] = [
             'driver'         => 'pdo_mysql',
-            'endpoint'       => 'src/api.php',
+            'endpoint'       => 'api.php',
             'mysqlConnected' => $db->isMySqlConnected(),
             'timezone'       => 'Asia/Manila',
             'timestamp'      => (new \DateTimeImmutable('now', new \DateTimeZone('Asia/Manila')))->format(\DateTimeInterface::ATOM),
@@ -401,7 +401,7 @@ try {
                 $baseName = pathinfo($rawFileName, PATHINFO_FILENAME);
                 $safeSlug = preg_replace('/[^a-z0-9_-]+/i', '_', $baseName) ?: 'product';
                 $safeSlug = trim($safeSlug, '_');
-                $targetDir = dirname(__DIR__) . '/assets/images';
+                $targetDir = __DIR__ . '/assets/images';
                 if (!is_dir($targetDir)) {
                     @mkdir($targetDir, 0775, true);
                 }

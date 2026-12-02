@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let currentMode = 'signin'; // 'signin' | 'register'
   let serverStoreCache = null;
-  const API_ENDPOINT = window.location.pathname.includes('/src/') ? 'api.php' : 'src/api.php';
+  const API_ENDPOINT = 'api.php';
 
   async function fetchServerState() {
     try {

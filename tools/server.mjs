@@ -1,7 +1,7 @@
-import { computeMonthlyAnalyticsReport } from './assets/js/analytics.js';
+import { computeMonthlyAnalyticsReport } from '../public/assets/js/analytics.js';
 /**
  * Server-Side Preview & Datastore HTTP Server (Port 3000)
- * Mirrors `src/api.php` (PHP PDO server endpoint) so all storefront, login, cart,
+ * Mirrors `public/api.php` (PHP PDO server endpoint) so all storefront, login, cart,
  * and dashboard operations read and persist directly on the server instead of `localStorage`.
  */
 
@@ -16,10 +16,12 @@ import {
   revokeVoucherInList,
   validateVoucherForOrder,
   calculateOrderPricing,
-} from './assets/js/store.js';
+} from '../public/assets/js/store.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, '..');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const PORT = Number(process.env.PORT || 3000);
 
 function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {
@@ -40,7 +42,7 @@ function verifyPasswordHash(password, storedHash) {
 }
 
 function loadSeedFromPhp() {
-  const php = fs.readFileSync(path.join(__dirname, 'src', 'Library', 'Database.php'), 'utf8');
+  const php = fs.readFileSync(path.join(ROOT_DIR, 'src', 'Library', 'Database.php'), 'utf8');
   const start = php.indexOf('public static function getDefaultStore()');
   const retIdx = php.indexOf('return [', start);
   const body = php.slice(retIdx + 7, php.lastIndexOf('];') + 1);
@@ -140,7 +142,7 @@ function handleApiRequest(req, res, parsedUrl) {
       }
       store._dbMeta = {
         driver: 'pdo_mysql',
-        endpoint: 'src/api.php',
+        endpoint: 'api.php',
         timezone: 'Asia/Manila',
         timestamp: new Date().toISOString(),
       };
@@ -602,7 +604,7 @@ function handleApiRequest(req, res, parsedUrl) {
               const buffer = Buffer.from(match[2], 'base64');
               const baseName = path.basename(rawFileName, path.extname(rawFileName));
               const safeSlug = baseName.replace(/[^a-z0-9_-]+/gi, '_').replace(/^_+|_+$/g, '') || 'product';
-              const targetDir = path.join(__dirname, 'assets', 'images');
+              const targetDir = path.join(PUBLIC_DIR, 'assets', 'images');
               fs.mkdirSync(targetDir, { recursive: true });
               let finalName = `${safeSlug}.${ext}`;
               let targetPath = path.join(targetDir, finalName);
@@ -642,7 +644,7 @@ const server = http.createServer((req, res) => {
     return handleApiRequest(req, res, parsedUrl);
   }
 
-  if (pathname === '/dashboard.html' || pathname === '/src/home.php' || pathname === '/src/views/home.php') {
+  if (pathname === '/dashboard.html' || pathname === '/home.php' || pathname === '/src/home.php' || pathname === '/src/views/home.php') {
     const activeSession = serverStoreState?.sessionUser;
     if (!activeSession || !activeSession.email || !activeSession.role) {
       res.writeHead(302, { Location: '/login.html' });
@@ -668,9 +670,9 @@ const server = http.createServer((req, res) => {
   }
 
   const safePath = path.normalize(pathname).replace(/^(\.\.(\/|\\|$))+/, '');
-  const fullPath = path.join(__dirname, safePath);
+  const fullPath = path.join(PUBLIC_DIR, safePath);
 
-  if (!fullPath.startsWith(__dirname)) {
+  if (!fullPath.startsWith(PUBLIC_DIR)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;

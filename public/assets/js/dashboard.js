@@ -839,7 +839,7 @@ function initDashboardPage() {
           if (prodErrorEl) prodErrorEl.classList.add('hidden');
 
           try {
-            const response = await fetch('src/api.php?action=upload_product_image', {
+            const response = await fetch('api.php?action=upload_product_image', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({

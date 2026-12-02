@@ -111,7 +111,7 @@ class HomeControllers
         }
 
         $store = $this->db->readStore();
-        require dirname(__DIR__, 2) . '/views/login.php';
+        require dirname(__DIR__) . '/Views/login.php';
     }
 
     /**
@@ -160,7 +160,7 @@ class HomeControllers
 
         $store = $this->db->readStore();
         $products = $this->productModel->getAll();
-        require dirname(__DIR__, 2) . '/views/home.php';
+        require dirname(__DIR__) . '/Views/home.php';
     }
 
     /**

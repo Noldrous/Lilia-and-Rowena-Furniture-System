@@ -6,7 +6,7 @@ import {
   computePercentageChange,
   mergeSortRecords,
   insertionSortLowPerforming,
-} from './analytics.js';
+} from '../../public/assets/js/analytics.js';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -20,7 +20,7 @@ import {
   clearFormErrors,
   renderProductCardSkeletons,
   buildEmptyStateHtml,
-} from './feedback.js';
+} from '../../public/assets/js/feedback.js';
 import {
   AbstractDataStructure,
   OrderQueue,
@@ -89,7 +89,7 @@ import {
   validateNewFurnitureInput,
   validateVoucherForOrder,
   verifyAndCreateOrder,
-} from './store.js';
+} from '../../public/assets/js/store.js';
 
 function loadSeedFromPhp() {
   const php = fs.readFileSync(path.resolve(process.cwd(), 'src/Library/Database.php'), 'utf8');
@@ -1101,12 +1101,12 @@ describe('Pure JavaScript & Server Store Logic Tests', () => {
   });
 
   it('enforces unified login without preset credentials, automatic database role detection, direct URL protection, and strict DSA preservation', () => {
-    const loginHtml = fs.readFileSync(path.join(process.cwd(), 'login.html'), 'utf8');
-    const loginPhp = fs.readFileSync(path.join(process.cwd(), 'src', 'views', 'login.php'), 'utf8');
-    const loginJs = fs.readFileSync(path.join(process.cwd(), 'assets', 'js', 'login.js'), 'utf8');
+    const loginHtml = fs.readFileSync(path.join(process.cwd(), 'public', 'login.html'), 'utf8');
+    const loginPhp = fs.readFileSync(path.join(process.cwd(), 'src', 'App', 'Views', 'login.php'), 'utf8');
+    const loginJs = fs.readFileSync(path.join(process.cwd(), 'public', 'assets', 'js', 'login.js'), 'utf8');
     const userPhp = fs.readFileSync(path.join(process.cwd(), 'src', 'App', 'Models', 'User.php'), 'utf8');
     const homeCtrlPhp = fs.readFileSync(path.join(process.cwd(), 'src', 'App', 'Controllers', 'HomeControllers.php'), 'utf8');
-    const dashboardJs = fs.readFileSync(path.join(process.cwd(), 'assets', 'js', 'dashboard.js'), 'utf8');
+    const dashboardJs = fs.readFileSync(path.join(process.cwd(), 'public', 'assets', 'js', 'dashboard.js'), 'utf8');
 
     // 1. No preset demo credentials box, auto-fill button, or role switcher on login pages
     for (const content of [loginHtml, loginPhp, loginJs]) {
@@ -1126,7 +1126,7 @@ describe('Pure JavaScript & Server Store Logic Tests', () => {
 
     // 3. Automatic role detection in HomeControllers.php and User.php + DSA comments preserved + no plaintext password fallback
     const dbPhp = fs.readFileSync(path.join(process.cwd(), 'src', 'Library', 'Database.php'), 'utf8');
-    const serverMjs = fs.readFileSync(path.join(process.cwd(), 'server.mjs'), 'utf8');
+    const serverMjs = fs.readFileSync(path.join(process.cwd(), 'tools', 'server.mjs'), 'utf8');
     assert.ok(homeCtrlPhp.includes('authenticate($email, $password, null)'));
     assert.ok(userPhp.includes('// ALGORITHM B2: Linear search'));
     assert.ok(userPhp.includes('// ALGORITHM B5: Hash function'));
@@ -1190,10 +1190,10 @@ describe('Pure JavaScript & Server Store Logic Tests', () => {
     assert.ok(emptyHtml.includes('id="reset-btn"'));
 
     // 3. Verify Logout Confirmation Modal and Button Loading States across scripts
-    const feedbackJs = fs.readFileSync(path.join(process.cwd(), 'assets', 'js', 'feedback.js'), 'utf8');
-    const loginJs = fs.readFileSync(path.join(process.cwd(), 'assets', 'js', 'login.js'), 'utf8');
-    const appJs = fs.readFileSync(path.join(process.cwd(), 'assets', 'js', 'app.js'), 'utf8');
-    const dashboardJs = fs.readFileSync(path.join(process.cwd(), 'assets', 'js', 'dashboard.js'), 'utf8');
+    const feedbackJs = fs.readFileSync(path.join(process.cwd(), 'public', 'assets', 'js', 'feedback.js'), 'utf8');
+    const loginJs = fs.readFileSync(path.join(process.cwd(), 'public', 'assets', 'js', 'login.js'), 'utf8');
+    const appJs = fs.readFileSync(path.join(process.cwd(), 'public', 'assets', 'js', 'app.js'), 'utf8');
+    const dashboardJs = fs.readFileSync(path.join(process.cwd(), 'public', 'assets', 'js', 'dashboard.js'), 'utf8');
 
     assert.ok(feedbackJs.includes('Are you sure you want to log out?'));
     assert.ok(feedbackJs.includes('You will need to sign in again to access your account.'));

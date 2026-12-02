@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { applyAdminOrderUpdate, recordCustomerOrderPayment } from './store.js';
-import { computeMonthlyAnalyticsReport, buildAnalyticsCsvContent, buildAnalyticsPdfBytes, getAnalyticsOrderDate } from './analytics.js';
+import { applyAdminOrderUpdate, recordCustomerOrderPayment } from '../../public/assets/js/store.js';
+import { computeMonthlyAnalyticsReport, buildAnalyticsCsvContent, buildAnalyticsPdfBytes, getAnalyticsOrderDate } from '../../public/assets/js/analytics.js';
 
 const nowMs = Date.parse('2026-11-17T04:00:00Z');
 const baseOrder = {

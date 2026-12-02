@@ -16,7 +16,6 @@ $activeMode = strtolower(trim((string) ($mode ?? 'signin'))) === 'register' ? 'r
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <base href="../" />
     <title>Lillia and Rowena Furniture — Login</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -111,7 +110,7 @@ $activeMode = strtolower(trim((string) ($mode ?? 'signin'))) === 'register' ? 'r
             </div>
 
             <!-- Unified Login / Registration Form -->
-            <form id="lr-login-form" method="post" action="src/index.php" novalidate>
+            <form id="lr-login-form" method="post" action="index.php" novalidate>
               <input type="hidden" id="login-mode" name="mode" value="<?= e($activeMode) ?>" />
 
               <div id="register-name-group" class="form-group" style="display: <?= $activeMode === 'register' ? 'block' : 'none' ?>;">
