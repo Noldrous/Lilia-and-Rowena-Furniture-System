@@ -2,7 +2,26 @@
 
 declare(strict_types=1);
 
-require dirname(__DIR__, 2) . '/vendor/autoload.php';
+$rootDir = dirname(__DIR__, 2);
+if (is_file($rootDir . '/vendor/autoload.php')) {
+    require $rootDir . '/vendor/autoload.php';
+} else {
+    spl_autoload_register(static function (string $class) use ($rootDir): void {
+        $prefixes = ['App\\' => $rootDir . '/src/App/', 'Library\\' => $rootDir . '/src/Library/'];
+        foreach ($prefixes as $prefix => $baseDir) {
+            if (str_starts_with($class, $prefix)) {
+                $file = $baseDir . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
+                if (is_file($file)) {
+                    require_once $file;
+                }
+                return;
+            }
+        }
+    });
+    if (is_file($rootDir . '/src/Library/helpers.php')) {
+        require_once $rootDir . '/src/Library/helpers.php';
+    }
+}
 
 use App\Models\AnalyticsReport;
 use App\Models\BaseModel;
